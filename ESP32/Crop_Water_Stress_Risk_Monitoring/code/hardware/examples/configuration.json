@@ -1,0 +1,84 @@
+{
+  "revision": 0,
+  "calibration_revision": 0,
+  "name": "Crop monitor",
+  "site_id": "",
+  "plot_id": "",
+  "sample_s": 60,
+  "upload_s": 300,
+  "health_s": 300,
+  "wifi": {
+    "ssid": "",
+    "dhcp": true,
+    "ip": "",
+    "gateway": "",
+    "subnet": "",
+    "dns": "",
+    "password_set": false
+  },
+  "mqtt": {
+    "host": "",
+    "port": 8883,
+    "username": "",
+    "prefix": "cws/v1/devices",
+    "timeout_s": 15,
+    "password_set": false,
+    "ca_configured": false
+  },
+  "environment": {
+    "enabled": true,
+    "temperature_offset": 0,
+    "humidity_offset": 0
+  },
+  "soil": {
+    "enabled": true,
+    "dry": null,
+    "wet": null
+  },
+  "battery": {
+    "top_ohm": 0,
+    "bottom_ohm": 0,
+    "gain": 1,
+    "offset": 0,
+    "min_mv": 150,
+    "max_mv": 2450,
+    "low_v": 0,
+    "critical_v": 0
+  },
+  "solar": {
+    "top_ohm": 0,
+    "bottom_ohm": 0,
+    "gain": 1,
+    "offset": 0,
+    "min_mv": 150,
+    "max_mv": 2450,
+    "low_v": 0,
+    "critical_v": 0
+  },
+  "lcd": {
+    "enabled": false,
+    "address": 39,
+    "backlight": true,
+    "timeout_s": 60,
+    "page": 0
+  },
+  "encoder": {
+    "enabled": false
+  },
+  "led": {
+    "enabled": true,
+    "active_high": true,
+    "breathing": false
+  },
+  "buzzer": {
+    "enabled": false,
+    "passive": false,
+    "active_high": true,
+    "alerts": true
+  },
+  "storage": {
+    "retain": 256,
+    "drop_oldest": true,
+    "durable_ack": true
+  }
+}

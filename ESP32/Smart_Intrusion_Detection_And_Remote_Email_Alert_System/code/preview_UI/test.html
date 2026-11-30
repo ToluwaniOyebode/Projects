@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Home Security — Dashboard Preview</title>
+  <style>
+    :root {
+      --ink: #071b3a;
+      --navy: #061c3a;
+      --blue: #1689f6;
+      --green: #14bd73;
+      --red: #e74753;
+      --paper: #f5f8fc;
+      --card: #fff;
+      --line: #e3eaf3;
+      --muted: #65758e
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: flex
+    }
+
+    .side {
+      width: 250px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      padding: 24px 14px;
+      background: linear-gradient(160deg, #071d3b, #0b315d);
+      color: #dceafb
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff
+    }
+
+    .brand i {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      height: 37px;
+      border-radius: 11px;
+      background: var(--blue);
+      font-style: normal
+    }
+
+    .side .brand {
+      margin: 0 11px 30px
+    }
+
+    .nav {
+      display: grid;
+      gap: 7px
+    }
+
+    .nav button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 0;
+      padding: 12px 14px;
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      color: #ccdaea;
+      text-align: left;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      color: #fff;
+      background: #147bea;
+      box-shadow: 0 8px 18px #001a3a55
+    }
+
+    .nav b {
+      width: 21px;
+      text-align: center;
+      font-size: 18px
+    }
+
+    .side-foot {
+      position: absolute;
+      bottom: 22px;
+      left: 25px;
+      right: 25px;
+      color: #9db2cc;
+      font-size: 12px
+    }
+
+    .workspace {
+      width: calc(100% - 250px);
+      max-width: 1450px;
+      padding: 35px clamp(20px, 4vw, 58px) 54px;
+      margin: auto
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px
+    }
+
+    .head h1 {
+      font-size: clamp(27px, 3vw, 42px);
+      letter-spacing: -.035em;
+      margin: 0
+    }
+
+    .overline {
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .armed {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #8ae6bb;
+      background: #ebfff3;
+      color: #087e46;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: currentColor
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px
+    }
+
+    .hero-card {
+      min-height: 245px;
+      border-radius: 20px;
+      padding: 28px 34px;
+      color: #fff;
+      background: linear-gradient(130deg, #061b39, #0e3767);
+      box-shadow: 0 14px 30px #08254b21
+    }
+
+    .clear {
+      display: flex;
+      align-items: center;
+      gap: 25px
+    }
+
+    .shield {
+      display: grid;
+      place-items: center;
+      width: 98px;
+      height: 112px;
+      background: #18ce7c;
+      color: #062343;
+      clip-path: polygon(50% 0, 93% 17%, 87% 72%, 50% 100%, 13% 72%, 7% 17%);
+      font-size: 48px;
+      font-weight: 900
+    }
+
+    .clear h2 {
+      font-size: clamp(32px, 4vw, 61px);
+      letter-spacing: -.05em;
+      margin: 0
+    }
+
+    .hero-sub {
+      color: #a9c5e5;
+      margin: 9px 0 0
+    }
+
+    .battery {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px
+    }
+
+    .ring {
+      --p: 78;
+      position: relative;
+      width: 164px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(#2be18d calc(var(--p)*1%), #244160 0);
+      display: grid;
+      place-items: center
+    }
+
+    .ring:after {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border-radius: 50%;
+      background: #0b294e
+    }
+
+    .ring strong {
+      position: relative;
+      z-index: 1;
+      font-size: 36px
+    }
+
+    .battery h2 {
+      font-size: 25px;
+      margin: 0
+    }
+
+    .voltage {
+      font-size: 38px;
+      font-weight: 800;
+      margin: 3px 0 10px
+    }
+
+    .healthy {
+      color: #48ec9d;
+      font-weight: 750
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0
+    }
+
+    .status-card,
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      box-shadow: 0 8px 24px #102b4b0b
+    }
+
+    .status-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 19px
+    }
+
+    .ico {
+      display: grid;
+      place-items: center;
+      flex: 0 0 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #e9f8f0;
+      color: #10aa61;
+      font-size: 26px
+    }
+
+    .ico.blue {
+      background: #eaf3ff;
+      color: #137cf2
+    }
+
+    .label {
+      font-weight: 700;
+      color: #31445f
+    }
+
+    .metric {
+      font-size: 22px;
+      font-weight: 850
+    }
+
+    .green {
+      color: #0aa55e
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px
+    }
+
+    .panel {
+      padding: 23px
+    }
+
+    .panel h2 {
+      margin: 0 0 17px;
+      font-size: 22px;
+      letter-spacing: -.02em
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 13px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .event:first-of-type {
+      border-top: 0
+    }
+
+    .event-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green)
+    }
+
+    .event-dot.alert {
+      background: var(--red)
+    }
+
+    .event small {
+      color: var(--muted)
+    }
+
+    .actions {
+      display: grid;
+      gap: 11px
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 15px;
+      background: var(--blue);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .button.ghost {
+      background: #e9f2ff;
+      color: #0969ce;
+      border: 1px solid #9ecbff
+    }
+
+    .button.danger {
+      background: #fff1f2;
+      color: #c52d3b;
+      border: 1px solid #f4b5bc
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.active {
+      display: block
+    }
+
+    .view-title {
+      margin: 0 0 5px;
+      font-size: 29px
+    }
+
+    .view-lead {
+      margin: 0 0 22px;
+      color: var(--muted)
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px
+    }
+
+    .form-card {
+      padding: 24px
+    }
+
+    .form-card h2 {
+      font-size: 20px
+    }
+
+    label {
+      display: block;
+      color: #34455d;
+      font-weight: 700;
+      font-size: 13px
+    }
+
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px 12px;
+      border: 1px solid #cbd8e7;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px
+    }
+
+    .full {
+      grid-column: 1/-1
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 0
+    }
+
+    .check input {
+      width: 17px;
+      height: 17px;
+      margin: 0
+    }
+
+    .notice {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-weight: 650
+    }
+
+    .savebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line)
+    }
+
+    .password {
+      display: flex;
+      gap: 8px
+    }
+
+    .password input {
+      min-width: 0
+    }
+
+    .password button {
+      margin-top: 6px;
+      padding: 0 12px;
+      background: #edf3fb;
+      color: #25425f
+    }
+
+    .calibration {
+      padding: 15px;
+      border-radius: 12px;
+      background: #edf7ff;
+      color: #255274;
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    @media(max-width:1020px) {
+      .side {
+        width: 76px;
+        padding: 20px 9px
+      }
+
+      .side .brand span,
+      .nav span,
+      .side-foot {
+        display: none
+      }
+
+      .side .brand {
+        margin: 0 10px 28px
+      }
+
+      .nav button {
+        justify-content: center;
+        padding: 13px
+      }
+
+      .workspace {
+        width: calc(100% - 76px)
+      }
+
+      .hero,
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .status-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:620px) {
+      .shell {
+        display: block
+      }
+
+      .side {
+        position: sticky;
+        z-index: 4;
+        width: 100%;
+        min-height: auto;
+        padding: 9px;
+        display: flex;
+        gap: 5px;
+        overflow: auto
+      }
+
+      .side .brand {
+        display: none
+      }
+
+      .nav {
+        display: flex;
+        gap: 4px
+      }
+
+      .nav button {
+        width: auto;
+        padding: 8px 10px
+      }
+
+      .nav b {
+        font-size: 16px
+      }
+
+      .workspace {
+        width: 100%;
+        padding: 22px 15px 38px
+      }
+
+      .head {
+        align-items: flex-start
+      }
+
+      .armed {
+        font-size: 12px;
+        padding: 8px 10px
+      }
+
+      .hero-card {
+        padding: 22px;
+        min-height: 190px
+      }
+
+      .clear {
+        gap: 16px
+      }
+
+      .shield {
+        width: 66px;
+        height: 76px;
+        font-size: 32px
+      }
+
+      .battery {
+        gap: 19px
+      }
+
+      .ring {
+        width: 124px
+      }
+
+      .voltage {
+        font-size: 30px
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .full {
+        grid-column: auto
+      }
+
+      .status-grid {
+        grid-template-columns: 1fr
+      }
+
+      .savebar {
+        align-items: flex-start;
+        flex-direction: column
+      }
+    }
+
+    .recipient-editor {
+      margin-top: 7px;
+      padding: 11px;
+      border: 1px solid #cbd8e7;
+      border-radius: 10px;
+      background: #f8fbff
+    }
+
+    .recipient-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .recipient-row input {
+      margin: 0;
+      min-width: 0
+    }
+
+    .recipient-row button {
+      margin: 0;
+      white-space: nowrap
+    }
+
+    .recipient-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px
+    }
+
+    .recipient-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #e9f2ff;
+      color: #17466d;
+      font-size: 12px
+    }
+
+    .recipient-chip button {
+      margin: 0;
+      padding: 0 3px;
+      background: transparent;
+      color: #17466d;
+      font-size: 16px;
+      line-height: 1
+    }
+
+    .recipient-editor small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .recipient-error {
+      color: #c92d3a !important
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><i>⌂</i><span>Home Security</span></div>
+      <nav class="nav"><button class="active" data-view="dashboard"><b>▦</b><span>Dashboard</span></button><button
+          data-view="events"><b>▤</b><span>Events</span></button><button
+          data-view="email"><b>✉</b><span>Email</span></button><button
+          data-view="device"><b>◉</b><span>Device</span></button><button
+          data-view="battery"><b>▱</b><span>Battery</span></button><button
+          data-view="settings"><b>⚙</b><span>Settings</span></button></nav>
+      <div class="side-foot">Local device administration</div>
+    </aside>
+    <main class="workspace">
+      <header class="head">
+        <div>
+          <p class="overline">Main entrance</p>
+          <p id="previewClock" class="overline"></p>
+          <h1>Home Security</h1>
+        </div>
+        <div class="armed"><i class="dot"></i><span>System armed</span></div>
+      </header>
+      <section id="dashboard" class="view active">
+        <div class="hero">
+          <article class="hero-card clear">
+            <div class="shield">✓</div>
+            <div>
+              <h2>All clear</h2>
+              <p class="hero-sub">PIR sensor monitoring is active</p>
+            </div>
+          </article>
+          <article class="hero-card battery">
+            <div class="ring"><strong>78%</strong></div>
+            <div>
+              <h2>Battery</h2>
+              <div class="voltage">3.84 V</div>
+              <div class="healthy">● Healthy</div>
+            </div>
+          </article>
+        </div>
+        <div class="status-grid">
+          <article class="status-card"><i class="ico">♙</i>
+            <div>
+              <div class="label">PIR Sensor</div>
+              <div class="metric green">Clear</div>
+            </div>
+          </article>
+          <article class="status-card"><i class="ico blue">⌁</i>
+            <div>
+              <div class="label">Wi-Fi</div>
+              <div class="metric green">Online</div>
+            </div>
+          </article>
+          <article class="status-card"><i class="ico">✉</i>
+            <div>
+              <div class="label">Email</div>
+              <div class="metric green">Ready</div>
+            </div>
+          </article>
+          <article class="status-card"><i class="ico blue">▤</i>
+            <div>
+              <div class="label">Last event</div>
+              <div class="metric">#0142</div>
+            </div>
+          </article>
+        </div>
+        <div class="layout">
+          <section class="panel">
+            <h2>Activity</h2>
+            <div class="event"><i class="event-dot alert"></i><span><b>Intrusion closed</b><br><small>Event #0142 · 1
+                  alarm cycle</small></span><small>14:32</small></div>
+            <div class="event"><i class="event-dot"></i><span><b>System armed</b><br><small>Monitoring
+                  enabled</small></span><small>14:28</small></div>
+            <div class="event"><i class="event-dot"></i><span><b>Battery healthy</b><br><small>3.84 V ·
+                  78%</small></span><small>14:05</small></div>
+          </section>
+          <section class="panel">
+            <h2>Quick actions</h2>
+            <div class="actions"><button onclick="note('Alarm test started — no intrusion event was created.')">▶
+                &nbsp;Test alarm</button><button class="button ghost"
+                onclick="note('Test email queued for the configured recipient.')">✉ &nbsp;Send test
+                email</button><button class="button danger" onclick="show('settings')">▣ &nbsp;Arm / disarm</button>
+            </div>
+            <p id="notice" class="notice"></p>
+          </section>
+        </div>
+      </section>
+      <section id="events" class="view">
+        <h2 class="view-title">Events</h2>
+        <p class="view-lead"></p>
+        <section class="panel">
+          <div class="event"><i class="event-dot alert"></i><span><b>Intrusion closed</b><br><small>Event #0142 · 1
+                alarm
+                cycle</small></span><small>14:32</small></div>
+          <div class="event"><i class="event-dot"></i><span><b>Intrusion closed</b><br><small>Event #0141 · 1 alarm
+                cycle</small></span><small>13:12</small></div>
+        </section>
+      </section>
+      <section id="email" class="view">
+        <h2 class="view-title">Email delivery</h2>
+        <p class="view-lead">
+        </p>
+        <form class="panel form-card" onsubmit="save(event,'Email delivery settings saved.')">
+          <div class="form-grid">
+            <div class="calibration full"><strong>Google App Password</strong><br>Leave the App Password blank to keep
+              the current saved credential. Enter a new value only when replacing it.</div><label>Gmail sender
+              address<input type="email" value="security.alerts@gmail.com"></label><label>Google App Password<div
+                class="password"><input id="appPassword" type="password"
+                  placeholder="Saved — enter a new App Password"><button type="button"
+                  onclick="togglePassword()">Show</button></div></label><label class="full">Alert recipients (up to 5)
+              <div class="recipient-editor">
+                <div class="recipient-row"><input id="recipientEntry" type="email"
+                    placeholder="name@example.com"><button id="addRecipient" type="button">Add recipient</button></div>
+                <div id="recipientList" class="recipient-list"></div><small>Added addresses are shown below and saved
+                  with Email settings. Maximum 5.</small><small id="recipientError" class="recipient-error"></small>
+              </div><input id="recipientEmails" type="hidden" value="admin@example.com,operations@example.com">
+            </label><label>SMTP server<input value="smtp.gmail.com"></label><label>SMTP
+              port<input type="number" value="465"></label><label>Sender name<input value="ESP32 Security"></label>
+            <div class="calibration full"><strong>Email subject</strong><br>SECURITY ALERT — Main Entrance Sensor</div>
+            <label class="full">Alert message<textarea
+                placeholder="Hello, there is an intruder.">Intrusion detected.</textarea></label>
+            <div class="calibration full">Your message is sent as written. The device automatically adds the location,
+              event ID, and current time.</div>
+          </div>
+          <div class="savebar"><span class="notice"></span><button>Save email settings</button></div>
+        </form>
+      </section>
+      <section id="device" class="view">
+        <h2 class="view-title">Device</h2>
+        <p class="view-lead"></p>
+        <form class="panel form-card" onsubmit="save(event,'Device settings saved.')">
+          <div class="form-grid">
+            <div class="calibration full"><strong>Indicator lights</strong><br><strong></strong> one
+              brief heartbeat means powered, healthy, and internet-reachable; three rapid flashes mean intrusion; four
+              short flashes mean critical battery; two medium flashes mean low battery; one long flash means Wi-Fi
+              disconnected; two very short flashes mean Wi-Fi connected without internet.</div><label>Device name<input
+                value="Main Entrance Sensor"></label><label>Location<input value="Main Entrance"></label><label>Time
+              zone<input value="WAT-1"><small></small></label><label>Wi-Fi network
+              name<input value="Office WiFi"></label><label class="full">Wi-Fi password<input type="password"
+                placeholder="Leave blank to keep the saved password"></label>
+          </div>
+          <div class="savebar"><span class="notice"></span><button>Save device
+              settings</button></div>
+        </form>
+      </section>
+      <section id="battery" class="view">
+        <h2 class="view-title">Battery</h2>
+        <p class="view-lead"></p>
+        <form class="panel form-card" onsubmit="save(event,'Battery settings saved.')">
+          <div class="form-grid">
+            <div class="calibration full">Use a multimeter to calibrate the divider scale.
+            </div><label class="check"><input type="checkbox" checked> Battery monitoring enabled</label>
+            <div></div><label>Battery divider scale<input type="number" step="0.001" value="1.610"></label><label>Empty
+              battery voltage<input type="number" step="0.01" value="3.00"></label><label>Full battery voltage<input
+                type="number" step="0.01" value="4.20"></label><label>Low battery warning voltage<input type="number"
+                step="0.01" value="3.30"></label><label>Critical battery voltage<input type="number" step="0.01"
+                value="3.10"></label>
+          </div>
+          <div class="savebar"><span class="notice">Current reading: <b>3.84 V · 78%</b></span><button>Save battery
+              settings</button></div>
+        </form>
+      </section>
+      <section id="settings" class="view">
+        <h2 class="view-title">Settings</h2>
+        <p class="view-lead"></p>
+        <form class="panel form-card" onsubmit="save(event,'Alarm settings saved.')">
+          <div class="form-grid"><label class="check"><input type="checkbox" checked> System armed</label><label
+              class="check"><input type="checkbox" checked> Audible alarm enabled</label><label class="check"><input
+                type="checkbox" checked> Repeat alarm while motion continues</label>
+            <div></div><label>Alarm duration (ms)<input type="number" value="20000"></label><label>Notification interval
+              (ms)<input type="number" value="20000"></label><label>Motion confirmation (ms)<input type="number"
+                value="150"></label><label>Clear confirmation (ms)<input type="number" value="2000"></label><label>PIR
+              warm-up (ms)<input type="number" value="30000"></label><label>Button hold for config (ms)<input
+                type="number" value="5000"></label><label>Local configuration window (ms)<input type="number"
+                value="120000"></label>
+          </div>
+          <div class="savebar"><span class="notice">Short button presses run a test alarm.</span><button>Save
+              settings</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script>
+    function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id)); document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === id)); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+    document.querySelectorAll('.nav button').forEach(b => b.onclick = () => show(b.dataset.view))
+    function note(message) { document.getElementById('notice').textContent = message }
+    function save(event, message) { event.preventDefault(); alert(message) }
+    function togglePassword() { const field = document.getElementById('appPassword'); field.type = field.type === 'password' ? 'text' : 'password'; event.currentTarget.textContent = field.type === 'password' ? 'Show' : 'Hide' }
+    const recipientStore = document.getElementById('recipientEmails'), recipientEntry = document.getElementById('recipientEntry'), recipientList = document.getElementById('recipientList'), recipientError = document.getElementById('recipientError');
+    let recipients = recipientStore.value.split(',').map(value => value.trim()).filter(Boolean);
+    const validRecipient = value => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
+    function renderRecipients() { recipientStore.value = recipients.join(','); recipientList.replaceChildren(); recipients.forEach(address => { const chip = document.createElement('span'), remove = document.createElement('button'); chip.className = 'recipient-chip'; chip.append(address); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `Remove ${address}`); remove.onclick = () => { recipients = recipients.filter(item => item !== address); recipientError.textContent = ''; renderRecipients() }; chip.append(remove); recipientList.append(chip) }) }
+    function addRecipient() { const address = recipientEntry.value.trim(); if (!validRecipient(address)) { recipientError.textContent = 'Enter a valid email address.'; return } if (recipients.some(item => item.toLowerCase() === address.toLowerCase())) { recipientError.textContent = 'That address has already been added.'; return } if (recipients.length >= 5) { recipientError.textContent = 'A maximum of 5 recipient addresses is allowed.'; return } recipients.push(address); recipientEntry.value = ''; recipientError.textContent = ''; renderRecipients() }
+    document.getElementById('addRecipient').onclick = addRecipient; recipientEntry.onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); addRecipient() } }; renderRecipients()
+    const settingsPanel = document.getElementById('settings'); settingsPanel.insertAdjacentHTML('beforeend', '<section class="panel form-card"><h2>Device administration</h2><p class="notice"></p><div class="form-grid"><label>Current administrator password<input id="adminCurrentPassword" type="password"></label><label>New administrator password<input id="adminNewPassword" type="password" minlength="12"></label><label class="full">Confirm new password<input id="adminConfirmPassword" type="password" minlength="12"></label></div><div class="savebar"><span id="adminResult" class="notice"></span><button id="changeAdminPassword" type="button">Change administrator password</button></div><div class="savebar"><span class="notice">Restart applies the current configuration.</span><button id="rebootDevice" class="button ghost" type="button">Restart device</button></div><div class="calibration"><strong>Factory reset</strong><br>Erases saved configuration, administrator credentials, and event history. Enter <code>FACTORY RESET</code> below, then your current password.</div><div class="form-grid"><label>Confirmation<input id="factoryConfirmation" placeholder="FACTORY RESET"></label><label>Current administrator password<input id="factoryCurrentPassword" type="password"></label></div><div class="savebar"><span id="factoryResult" class="notice"></span><button id="factoryReset" class="button danger" type="button">Factory reset device</button></div></section>');
+    document.getElementById('changeAdminPassword').onclick = () => { const current = document.getElementById('adminCurrentPassword').value, next = document.getElementById('adminNewPassword').value, confirmPassword = document.getElementById('adminConfirmPassword').value, result = document.getElementById('adminResult'); result.textContent = !current || !next ? 'Enter your current and new passwords.' : next !== confirmPassword ? 'The new passwords do not match.' : next.length < 12 ? 'Use at least 12 characters.' : 'Administrator password changed successfully.' }
+    document.getElementById('rebootDevice').onclick = () => { if (confirm('Restart this device now?')) document.getElementById('adminResult').textContent = 'Restarting device…' }
+    document.getElementById('factoryReset').onclick = () => { const confirmation = document.getElementById('factoryConfirmation').value, password = document.getElementById('factoryCurrentPassword').value; document.getElementById('factoryResult').textContent = confirmation !== 'FACTORY RESET' ? 'Enter FACTORY RESET exactly to continue.' : !password ? 'Enter your current administrator password.' : 'Factory reset is restarting the device…' }
+    const previewClock = document.getElementById('previewClock'); function updatePreviewClock() { previewClock.textContent = 'Device time · ' + new Intl.DateTimeFormat('en-NG', { timeZone: 'Africa/Lagos', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' }).format(new Date()) } updatePreviewClock(); setInterval(updatePreviewClock, 1000)
+    document.querySelector('#settings .notice').textContent = 'Short button presses run a test alarm.'
+    document.querySelector('.actions .ghost').onclick = () => note('Test email queued for all configured recipients.')
+  </script>
+</body>
+
+</html>

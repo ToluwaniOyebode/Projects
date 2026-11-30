@@ -1,0 +1,4 @@
+'use client';
+import { useState } from 'react';
+const api = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+export default function Login() { const [error, setError] = useState(''); async function login(e: React.FormEvent<HTMLFormElement>) { e.preventDefault(); const f = new FormData(e.currentTarget); const r = await fetch(`${api}/auth/login`, { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.get('email'), password: f.get('password') }) }); if (r.ok) location.href = '/operations'; else setError('Sign-in failed. Check your email and password.'); } return <form onSubmit={login} className="card"><h1>Sign in</h1><label>Email<input name="email" type="email" required /></label><label>Password<input name="password" type="password" required /></label>{error && <p className="error">{error}</p>}<button>Sign in</button></form>; }
