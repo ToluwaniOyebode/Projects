@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketSentry · Trade Surveillance</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M6 21l6-7 5 4 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M6 21l6-7 5 4 9-10"/></svg>
+      <div><strong>MarketSentry</strong><span>AI-assisted trade surveillance</span></div>
+    </div>
+    <nav role="tablist" aria-label="Views">
+      <button role="tab" data-view="queue" aria-selected="true">Alert queue</button>
+      <button role="tab" data-view="model" aria-selected="false">Model</button>
+      <button role="tab" data-view="audit" aria-selected="false">Audit trail</button>
+    </nav>
+    <label class="analyst">Analyst <input id="analyst" value="t.oyebode" maxlength="60" aria-label="Analyst name"></label>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <main>
+    <section id="view-queue" class="view">
+      <div class="queue-layout">
+        <div class="panel queue">
+          <div class="toolbar">
+            <select id="f-status" aria-label="Status filter">
+              <option value="open">Open</option><option value="">All</option>
+              <option value="new">New</option><option value="in_review">In review</option>
+              <option value="escalated">Escalated</option><option value="dismissed">Dismissed</option>
+              <option value="reported">Reported</option>
+            </select>
+            <select id="f-detector" aria-label="Detector filter">
+              <option value="">All detectors</option>
+              <option value="wash_trading">Wash trading</option><option value="spoofing">Spoofing</option>
+              <option value="pre_news_trading">Pre-news trading</option>
+              <option value="marking_the_close">Marking the close</option>
+            </select>
+            <select id="f-sort" aria-label="Sort order">
+              <option value="risk">Sort: AI risk</option><option value="rule">Sort: rule score</option>
+              <option value="newest">Sort: newest</option>
+            </select>
+            <input id="f-q" type="search" placeholder="Account, symbol…" aria-label="Search">
+          </div>
+          <ul id="alerts" class="alerts" aria-label="Alerts"></ul>
+          <div class="queue-foot">
+            <button class="ghost" id="run">Re-run surveillance</button>
+            <a class="ghost" href="/api/alerts.csv">Export CSV</a>
+          </div>
+        </div>
+        <article class="panel detail" id="detail" aria-live="polite">
+          <p class="empty">Select an alert to investigate.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-model" class="view" hidden></section>
+    <section id="view-audit" class="view" hidden></section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

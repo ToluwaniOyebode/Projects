@@ -27,6 +27,10 @@ Each project reproduces from one command, ships its real results and figures, an
 
 Each project includes a working UI, demo data, an API guide, tests and local setup instructions.
 
+## RegTech / AI project
+
+[MarketSentry](MarketSentry/): AI-assisted trade surveillance. Four market-abuse detectors (wash trading, spoofing, pre-news trading, marking the close), a re-ranking model that learns from analyst decisions, a case workflow and a hash-chained audit trail. Zero dependencies; `python server.py`.
+
 ## Other projects
 
 - [Project R.O.D.R.I.](Project-R.O.D.R.I./) — ongoing football analysis work.
