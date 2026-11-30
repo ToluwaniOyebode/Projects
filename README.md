@@ -1,11 +1,5 @@
 # Projects
 
-## AI video creative portfolio
-
-[Explore the AI video creative portfolio →](AI-Video-Portfolio/README.md) · [Open the portfolio website](https://toluwanioyebode.github.io/Projects/)
-
-Six product-led short-form advertising concepts, shot-by-shot storyboards and a Loom introduction script. Final video exports and Loom recording are still in production; the portfolio labels them honestly rather than presenting mockups as finished videos.
-
 ## Data, AI and ML portfolio
 
 [Explore three end-to-end ML projects →](ML-Projects/README.md)
