@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluid Lab</title>
+<meta name="description" content="Real-time incompressible fluid simulation on the GPU with WebGL2.">
+<link rel="stylesheet" href="../shared/panel.css">
+<style>
+  :root {
+    --ink: #16212c;
+    --ink-soft: #4a5866;
+    --glass: rgba(236, 240, 244, 0.9);
+    --line: rgba(22, 33, 44, 0.14);
+    --accent: #2f5bff;
+    --accent-ink: #ffffff;
+  }
+  html, body { margin: 0; height: 100%; background: #05070a; overflow: hidden; }
+  #sim { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  .hint {
+    position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    color: rgba(236, 240, 244, 0.72); font: 400 14px/1.4 var(--ui-font);
+    pointer-events: none; text-align: center; padding: 0 16px; width: max-content; max-width: calc(100% - 32px);
+    transition: opacity .6s ease;
+  }
+  .hint.gone { opacity: 0; }
+  @media (max-width: 560px) { .hint { bottom: auto; top: max(16px, env(safe-area-inset-top)); } }
+  .fallback {
+    position: fixed; inset: 0; display: none; place-items: center; color: #e8edf2;
+    font: 400 17px/1.5 var(--ui-font); padding: 24px; text-align: center;
+  }
+  .fallback.show { display: grid; }
+</style>
+</head>
+<body>
+<canvas id="sim" aria-label="Fluid simulation. Drag to stir the fluid."></canvas>
+
+<aside class="panel" id="panel">
+  <header class="panel-head">
+    <h1 class="panel-title">Fluid Lab</h1>
+    <button class="icon-btn" id="collapse" aria-expanded="true" aria-controls="panel-body" title="Hide controls">–</button>
+  </header>
+  <div class="panel-body" id="panel-body">
+    <p class="panel-lede">Incompressible Navier–Stokes, solved on your GPU every frame.</p>
+
+    <div class="seg" role="radiogroup" aria-label="View">
+      <button role="radio" aria-checked="true" data-view="0">Dye</button>
+      <button role="radio" aria-checked="false" data-view="1">Velocity</button>
+      <button role="radio" aria-checked="false" data-view="2">Pressure</button>
+      <button role="radio" aria-checked="false" data-view="3">Curl</button>
+    </div>
+
+    <label class="field"><span>Swirl <output id="o-curl"></output></span>
+      <input type="range" id="curl" min="0" max="60" step="1" value="28"></label>
+    <label class="field"><span>Velocity fade <output id="o-vdiss"></output></span>
+      <input type="range" id="vdiss" min="0" max="4" step="0.05" value="0.2"></label>
+    <label class="field"><span>Dye fade <output id="o-ddiss"></output></span>
+      <input type="range" id="ddiss" min="0" max="4" step="0.05" value="0.6"></label>
+    <label class="field"><span>Pressure solver passes <output id="o-iters"></output></span>
+      <input type="range" id="iters" min="4" max="60" step="1" value="24"></label>
+    <label class="field"><span>Brush size <output id="o-radius"></output></span>
+      <input type="range" id="radius" min="0.05" max="1" step="0.01" value="0.25"></label>
+
+    <div class="row">
+      <label class="field inline"><span>Grid</span>
+        <select id="res">
+          <option value="64">64 cells</option>
+          <option value="128" selected>128 cells</option>
+          <option value="256">256 cells</option>
+        </select></label>
+      <label class="field inline"><span>Palette</span>
+        <select id="palette">
+          <option value="ink" selected>Ink</option>
+          <option value="ember">Ember</option>
+          <option value="spectrum">Spectrum</option>
+        </select></label>
+    </div>
+
+    <label class="check"><input type="checkbox" id="obstacle"> Drop an obstacle (drag it around)</label>
+    <label class="check"><input type="checkbox" id="auto" checked> Stir by itself when idle</label>
+
+    <div class="row buttons">
+      <button class="btn" id="pause">Pause</button>
+      <button class="btn" id="clear">Clear</button>
+      <button class="btn primary" id="snap">Save PNG</button>
+    </div>
+
+    <dl class="stats">
+      <div><dt>Frame rate</dt><dd id="fps">–</dd></div>
+      <div><dt>Grid</dt><dd id="grid">–</dd></div>
+      <div><dt>Dye texture</dt><dd id="dyeres">–</dd></div>
+    </dl>
+    <p class="keys">Space pauses, C clears, 1–4 switch the view, O toggles the obstacle.</p>
+  </div>
+</aside>
+
+<p class="hint" id="hint">Drag anywhere to stir the fluid</p>
+<div class="fallback" id="fallback"><p>Fluid Lab needs WebGL2 with floating-point render targets.<br>Try a recent Chrome, Edge, Firefox or Safari.</p></div>
+
+<script src="fluid.js"></script>
+<script>if (matchMedia("(max-width: 560px)").matches) document.getElementById("collapse").click();</script>
+</body>
+</html>

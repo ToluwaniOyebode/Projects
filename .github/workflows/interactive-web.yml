@@ -1,0 +1,38 @@
+name: Interactive Web
+on:
+  push:
+    branches: [main]
+    paths: ["Interactive-Web/**", ".github/workflows/interactive-web.yml"]
+  pull_request:
+    paths: ["Interactive-Web/**", ".github/workflows/interactive-web.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: interactive-web-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests (solver and terrain)
+        working-directory: Interactive-Web
+        run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Browser smoke test
+        working-directory: Interactive-Web
+        run: |
+          python3 -m http.server 8000 &
+          sleep 1
+          python3 tests/smoke.py http://localhost:8000

@@ -1,0 +1,9 @@
+{
+  "name": "interactive-web",
+  "private": true,
+  "description": "Three interactive web projects: a GPU fluid solver, a circuit simulator and an eroding 3D terrain.",
+  "scripts": {
+    "test": "node --test circuit-sandbox/solver.test.js terrain-forge/terrain.test.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,73 @@
+/* Shared control-panel styles for the Interactive-Web projects.
+   Each page sets --ink, --ink-soft, --glass, --line, --accent and --accent-ink. */
+:root {
+  --ui-font: "Avenir Next", "Avenir", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+}
+
+.panel {
+  position: fixed; top: max(16px, env(safe-area-inset-top)); left: 16px;
+  width: 300px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px);
+  overflow: auto; box-sizing: border-box;
+  background: var(--glass); color: var(--ink);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.55);
+  font: 400 14px/1.45 var(--ui-font);
+  font-variant-numeric: tabular-nums;
+  z-index: 10;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; }
+.panel-title { margin: 0; font-size: 26px; line-height: 1.1; font-weight: 300; letter-spacing: -0.02em; }
+.panel-body { padding: 0 16px 16px; }
+.panel.collapsed .panel-body { display: none; }
+.panel.collapsed .panel-head { padding-bottom: 14px; }
+.panel-lede { margin: 2px 0 14px; color: var(--ink-soft); }
+
+.icon-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); font: 500 18px/1 var(--ui-font); cursor: pointer;
+}
+
+.field { display: block; margin: 0 0 12px; }
+.field > span { display: flex; justify-content: space-between; color: var(--ink-soft); margin-bottom: 4px; }
+.field output { color: var(--ink); font-weight: 500; }
+.field.inline { flex: 1; margin: 0; }
+
+input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); height: 22px; }
+select {
+  width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55); color: var(--ink); font: inherit;
+}
+
+.row { display: flex; gap: 10px; margin: 0 0 12px; }
+.check { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 9px; padding: 3px; margin: 0 0 14px; gap: 3px; }
+.seg button {
+  border: 0; border-radius: 6px; padding: 6px 4px; background: transparent; color: var(--ink-soft);
+  font: 500 13px/1.2 var(--ui-font); cursor: pointer;
+}
+.seg button[aria-checked="true"] { background: var(--ink); color: var(--glass); }
+
+.buttons { margin-top: 14px; }
+.btn {
+  flex: 1; padding: 8px 6px; border-radius: 9px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.5); color: var(--ink); font: 500 13px/1.2 var(--ui-font); cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:hover { filter: brightness(1.05); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.stats dt { color: var(--ink-soft); font-size: 12px; }
+.stats dd { margin: 0; font-size: 16px; font-weight: 500; }
+.keys { margin: 12px 0 0; color: var(--ink-soft); font-size: 12px; }
+
+.panel :focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .panel { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-width: none; max-height: 55dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
