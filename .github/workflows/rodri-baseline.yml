@@ -2,7 +2,7 @@ name: RODRI baseline smoke test
 on:
   push:
     paths:
-      - 'Project-R.O.D.R.I./**'
+      - 'Sports-Analytics/Project-R.O.D.R.I./**'
       - '.github/workflows/rodri-baseline.yml'
   workflow_dispatch:
 jobs:
@@ -14,13 +14,13 @@ jobs:
         with:
           python-version: '3.11'
       - name: Syntax check
-        run: python -m py_compile Project-R.O.D.R.I./rodri_baseline.py Project-R.O.D.R.I./video_sampler.py Project-R.O.D.R.I./validate_events.py Project-R.O.D.R.I./video_inventory.py Project-R.O.D.R.I./detect_track.py Project-R.O.D.R.I./sequence_forecast.py Project-R.O.D.R.I./rodri_identity_gallery.py Project-R.O.D.R.I./track_features.py
+        run: python -m py_compile Sports-Analytics/Project-R.O.D.R.I./rodri_baseline.py Sports-Analytics/Project-R.O.D.R.I./video_sampler.py Sports-Analytics/Project-R.O.D.R.I./validate_events.py Sports-Analytics/Project-R.O.D.R.I./video_inventory.py Sports-Analytics/Project-R.O.D.R.I./detect_track.py Sports-Analytics/Project-R.O.D.R.I./sequence_forecast.py Sports-Analytics/Project-R.O.D.R.I./rodri_identity_gallery.py Sports-Analytics/Project-R.O.D.R.I./track_features.py
       - name: Unit tests
-        working-directory: Project-R.O.D.R.I.
+        working-directory: Sports-Analytics/Project-R.O.D.R.I.
         run: python -m unittest discover -s tests -v
       - name: Validate template structure
-        run: python Project-R.O.D.R.I./validate_events.py Project-R.O.D.R.I./data/events_template.csv
+        run: python Sports-Analytics/Project-R.O.D.R.I./validate_events.py Sports-Analytics/Project-R.O.D.R.I./data/events_template.csv
       - name: Run baseline CLI
-        run: python Project-R.O.D.R.I./rodri_baseline.py Project-R.O.D.R.I./data/events_template.csv
+        run: python Sports-Analytics/Project-R.O.D.R.I./rodri_baseline.py Sports-Analytics/Project-R.O.D.R.I./data/events_template.csv
       - name: Run match-held-out evaluation
-        run: python Project-R.O.D.R.I./rodri_baseline.py Project-R.O.D.R.I./data/events_template.csv --evaluate --top-k 3
+        run: python Sports-Analytics/Project-R.O.D.R.I./rodri_baseline.py Sports-Analytics/Project-R.O.D.R.I./data/events_template.csv --evaluate --top-k 3
