@@ -27,6 +27,18 @@ Each project reproduces from one command, ships its real results and figures, an
 
 Each project includes a working UI, demo data, an API guide, tests and local setup instructions.
 
+## Interactive web simulations
+
+[Explore three simulations that run in the browser →](Interactive-Web/README.md)
+
+| Project | Focus |
+| --- | --- |
+| [Fluid Lab](Interactive-Web/fluid-lab/) | GPU Navier–Stokes fluid solver in WebGL2 shaders |
+| [Circuit Sandbox](Interactive-Web/circuit-sandbox/) | Circuit editor with a modified-nodal-analysis solver and oscilloscope |
+| [Terrain Forge](Interactive-Web/terrain-forge/) | Fractal terrain with particle-based hydraulic erosion in 3D |
+
+No framework and no build step. The solver and terrain code have unit tests, and CI runs a browser smoke test on every page.
+
 ## Other projects
 
 - [Project R.O.D.R.I.](Project-R.O.D.R.I./) — ongoing football analysis work.

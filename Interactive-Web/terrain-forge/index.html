@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terrain Forge</title>
+<meta name="description" content="Generate a mountain range from noise, then watch a million raindrops carve valleys into it.">
+<link rel="stylesheet" href="../shared/panel.css">
+<style>
+  :root {
+    --ink: #20262b;
+    --ink-soft: #55606a;
+    --glass: rgba(243, 240, 233, 0.93);
+    --line: rgba(32, 38, 43, 0.16);
+    --accent: #b5471f;
+    --accent-ink: #ffffff;
+  }
+  html, body { margin: 0; height: 100%; background: #9db6c7; overflow: hidden; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #view.dragging { cursor: grabbing; }
+  .progress { height: 6px; border-radius: 3px; background: rgba(32, 38, 43, 0.12); overflow: hidden; margin: 0 0 12px; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .15s linear; }
+  .seedrow { display: flex; gap: 8px; margin-bottom: 12px; }
+  .seedrow input { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; }
+  .hint { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); font: 400 14px/1.4 var(--ui-font); pointer-events: none; text-align: center; width: max-content; max-width: calc(100% - 32px); }
+  .fallback { position: fixed; inset: 0; display: none; place-items: center; font: 400 17px/1.5 var(--ui-font); padding: 24px; text-align: center; }
+  .fallback.show { display: grid; }
+  @media (max-width: 560px) { .hint { bottom: auto; top: 12px; } }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D terrain. Drag to orbit, scroll to zoom."></canvas>
+
+<aside class="panel" id="panel">
+  <header class="panel-head">
+    <h1 class="panel-title">Terrain Forge</h1>
+    <button class="icon-btn" id="collapse" aria-expanded="true" aria-controls="panel-body" title="Hide controls">–</button>
+  </header>
+  <div class="panel-body" id="panel-body">
+    <p class="panel-lede">Noise builds the mountains. Simulated rain then carries soil downhill and carves the valleys.</p>
+
+    <div class="seedrow">
+      <input id="seed" type="text" inputmode="numeric" aria-label="Seed" value="2024">
+      <button class="btn" id="reroll">New seed</button>
+    </div>
+
+    <label class="field"><span>Feature size <output id="o-scale"></output></span>
+      <input type="range" id="scale" min="1" max="8" step="0.1" value="3"></label>
+    <label class="field"><span>Sharp ridges <output id="o-ridged"></output></span>
+      <input type="range" id="ridged" min="0" max="1" step="0.05" value="0.55"></label>
+    <label class="field"><span>Island edge <output id="o-island"></output></span>
+      <input type="range" id="island" min="0" max="1" step="0.05" value="0.6"></label>
+    <label class="field"><span>Height <output id="o-height"></output></span>
+      <input type="range" id="height" min="0.1" max="0.7" step="0.01" value="0.34"></label>
+    <label class="field"><span>Sea level <output id="o-water"></output></span>
+      <input type="range" id="water" min="0" max="0.6" step="0.01" value="0.22"></label>
+
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <div class="row">
+      <button class="btn primary" id="rain">Start erosion</button>
+      <button class="btn" id="relax">Settle slopes</button>
+    </div>
+    <label class="field"><span>Raindrops to simulate <output id="o-drops"></output></span>
+      <input type="range" id="drops" min="0" max="100" step="1" value="62"></label>
+
+    <label class="check"><input type="checkbox" id="spin" checked> Slowly turn the camera</label>
+    <div class="row buttons">
+      <button class="btn" id="reset">Reset terrain</button>
+      <button class="btn primary" id="png">Save PNG</button>
+    </div>
+    <dl class="stats">
+      <div><dt>Raindrops</dt><dd id="s-drops">0</dd></div>
+      <div><dt>Soil moved</dt><dd id="s-moved">0</dd></div>
+      <div><dt>Frame rate</dt><dd id="fps">–</dd></div>
+    </dl>
+  </div>
+</aside>
+<p class="hint" id="hint">Drag to orbit, scroll or pinch to zoom</p>
+<div class="fallback" id="fallback"><p>Terrain Forge needs WebGL2.<br>Try a recent Chrome, Edge, Firefox or Safari.</p></div>
+
+<script src="terrain.js"></script>
+<script src="app.js"></script>
+<script>if (matchMedia("(max-width: 560px)").matches) document.getElementById("collapse").click();</script>
+</body>
+</html>
