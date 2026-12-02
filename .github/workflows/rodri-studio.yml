@@ -2,11 +2,11 @@ name: Rodri Studio tests
 on:
   push:
     paths:
-      - 'Project-R.O.D.R.I./studio/**'
+      - 'Sports-Analytics/Project-R.O.D.R.I./studio/**'
       - '.github/workflows/rodri-studio.yml'
   pull_request:
     paths:
-      - 'Project-R.O.D.R.I./studio/**'
+      - 'Sports-Analytics/Project-R.O.D.R.I./studio/**'
       - '.github/workflows/rodri-studio.yml'
   workflow_dispatch:
 permissions:
@@ -19,7 +19,7 @@ jobs:
         python: ['3.11', '3.12']
     defaults:
       run:
-        working-directory: Project-R.O.D.R.I./studio
+        working-directory: Sports-Analytics/Project-R.O.D.R.I./studio
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

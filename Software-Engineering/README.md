@@ -22,8 +22,8 @@ Use a sparse clone to avoid downloading the unrelated large datasets and videos 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/ToluwaniOyebode/Projects.git
 cd Projects
-git sparse-checkout set Portfolio-Projects
-code Portfolio-Projects
+git sparse-checkout set Software-Engineering
+code Software-Engineering
 ```
 
 Install **Python 3.12+** for the five Python apps and **Node.js 24.x** for Stockroom. From this folder:

@@ -3,8 +3,8 @@ on:
   push:
     paths:
       - '.github/workflows/rodri-video-pilot.yml'
-      - 'Project-R.O.D.R.I./detect_track.py'
-      - 'Project-R.O.D.R.I./rodri_identity_gallery.py'
+      - 'Sports-Analytics/Project-R.O.D.R.I./detect_track.py'
+      - 'Sports-Analytics/Project-R.O.D.R.I./rodri_identity_gallery.py'
   workflow_dispatch:
     inputs:
       match:
@@ -76,12 +76,12 @@ jobs:
         run: |
           VIDEO="$(find runs/remote_pilot -maxdepth 1 -type f -name 'match.*' ! -name '*.json' | head -n 1)"
           test -n "$VIDEO"
-          python Project-R.O.D.R.I./detect_track.py "$VIDEO" --out runs/remote_pilot/tracking --start 0 --duration 60 --every 8 --imgsz 512 --conf 0.20 --preview
+          python Sports-Analytics/Project-R.O.D.R.I./detect_track.py "$VIDEO" --out runs/remote_pilot/tracking --start 0 --duration 60 --every 8 --imgsz 512 --conf 0.20 --preview
       - name: Build human identity-review gallery
         run: |
           VIDEO="$(find runs/remote_pilot -maxdepth 1 -type f -name 'match.*' ! -name '*.json' | head -n 1)"
-          python Project-R.O.D.R.I./rodri_identity_gallery.py "$VIDEO" --detections runs/remote_pilot/tracking/detections.csv --out runs/remote_pilot/identity_gallery
-          python Project-R.O.D.R.I./track_features.py runs/remote_pilot/tracking/detections.csv --out runs/remote_pilot/track_features.json
+          python Sports-Analytics/Project-R.O.D.R.I./rodri_identity_gallery.py "$VIDEO" --detections runs/remote_pilot/tracking/detections.csv --out runs/remote_pilot/identity_gallery
+          python Sports-Analytics/Project-R.O.D.R.I./track_features.py runs/remote_pilot/tracking/detections.csv --out runs/remote_pilot/track_features.json
       - name: Save pilot outputs
         if: always()
         uses: actions/upload-artifact@v4

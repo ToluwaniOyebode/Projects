@@ -8,6 +8,12 @@ Three end-to-end projects, each built around a question a hiring manager would a
 | [Demand Forecasting Lab](demand-forecasting-lab/) | Is this forecast actually better, and what does it do to stock? | Rolling-origin backtests, leakage tamper test, known-future promotions, prediction intervals |
 | [Ticket Triage NLP](ticket-triage-nlp/) | Which tickets can a machine safely handle? | Unseen-phrasing evaluation, confidence routing, typo robustness, similar-ticket search |
 
+## Earlier work
+
+| Project | What it is |
+| --- | --- |
+| [Stock Market Predictor](stock-market-predictor/) | A notebook that predicts S&P 500 prices from 2014 to 2017 with LSTM and XGBoost models. [Open in Colab](https://colab.research.google.com/github/ToluwaniOyebode/Projects/blob/main/Data-and-ML/stock-market-predictor/STOCK_MARKET_PREDICTOR(2014_2017).ipynb) |
+
 ## Results at a glance
 
 | Project | Headline | Honest caveat |
